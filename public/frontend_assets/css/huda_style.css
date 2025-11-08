@@ -1,0 +1,33 @@
+.input-group-icon .single-input {
+	border: 1px solid rgb(255, 185, 35);
+}
+
+.table thead th {
+	color: black;
+}
+
+.table th,
+.table td>span {
+	color: black;
+}
+
+.card {
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+
+.footer-area {
+	background: #04091e;
+	padding: 40px 0px;
+}
+
+.facilities_item {
+	border: none;
+	border-radius: 0;
+}
+
+.testimonial_slider .testimonial_item {
+    padding: 10px;
+    line-height: normal;
+    font-size: large;
+}

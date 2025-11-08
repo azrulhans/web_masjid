@@ -1,0 +1,82 @@
+.sidebar .nav {
+  margin-top: 5px;
+}
+
+/* select2 in modal */
+span.select2-container {
+  width: 100% !important;
+}
+
+span.select2-container--open {
+  z-index: 10051 !important;
+  width  : 100% !important;
+}
+
+/* error form */
+.error {
+  margin    : 0 auto;
+  text-align: inherit;
+  color     : red;
+}
+
+/* preview image */
+.preview-wrapper {
+  padding: 15px 0;
+}
+
+.preview-wrapper img {
+  max-width: 300px;
+}
+
+.btn-status {
+  cursor: default !important;
+}
+
+.dataTables_wrapper .dataTables_length select {
+  width: 4rem !important;
+}
+
+.responsive__tabs ul.scrollable-tabs {
+  background-color: #333;
+  overflow-x      : auto;
+  white-space     : nowrap;
+  display         : flex;
+  flex-direction  : row;
+  flex-wrap       : nowrap;
+  padding-left    : revert;
+}
+
+.responsive__tabs ul.scrollable-tabs li {
+  list-style-type: none;
+}
+
+.responsive__tabs ul.scrollable-tabs li a {
+  display        : inline-block;
+  color          : white;
+  text-align     : center;
+  padding        : 14px;
+  text-decoration: none;
+}
+
+.responsive__tabs ul.scrollable-tabs li a:hover,
+.responsive__tabs ul.scrollable-tabs li a.active {
+  background-color: #777;
+}
+
+.row-reverse {
+  flex-direction     : row-reverse;
+  margin-inline-start: auto;
+}
+
+.panel-heading-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 3rem;
+  z-index: 1;
+}
+
+span.select2-selection__clear {
+  padding: 0px 5px;
+  top: -1px;
+  right: 5px;
+}
