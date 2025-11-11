@@ -55,7 +55,88 @@
     #bannerCarousel .carousel-control-next {
         z-index: 5;
     }
+    .section_title h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+/* ===== Default (Desktop) ===== */
+.mobile-header {
+    display: none; /* disembunyikan di desktop */
+}
+
+/* ===== Responsive (Mobile) ===== */
+@media (max-width: 768px) {
+    .schedule-table,
+    .schedule-table thead,
+    .schedule-table tbody,
+    .schedule-table th,
+    .schedule-table td,
+    .schedule-table tr {
+        display: block;
+        width: 100%;
+    }
+
+    .schedule-table thead {
+        display: none;
+    }
+
+    .schedule-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 10px;
+        background: #f8f9fa;
+    }
+
+    .schedule-table td {
+        display: block;
+        text-align: justify;
+        border: none;
+        padding: 10px;
+        position: relative;
+    }
+
+    /* Header hari dan tanggal di mobile */
+    .mobile-header {
+        display: block; /* tampil di mobile */
+        margin-bottom: 6px;
+    }
+
+    .mobile-header .day {
+        font-weight: bold;
+        font-size: 1rem;
+        color: #000;
+    }
+
+    .mobile-header .date {
+        color: #0d6efd;
+        font-size: 0.85rem;
+        margin-top: 2px;
+        font-weight: bold;
+    }
+
+    .schedule-item .time {
+        font-weight: bold;
+        color: #28a745;
+        display: block;
+    }
+
+    .schedule-item .topic {
+        font-size: 14px;
+    }
+
+    .schedule-item .speaker {
+        font-size: 13px;
+        color: #6c757d;
+    }
+}
+
+
+}
+
 </style>
+
 <section class="banner_area">
     <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
         <div class="carousel-inner">
@@ -63,7 +144,7 @@
                 <img src="{{ asset('img/foto_gta.jpg') }}" class="d-block w-100" alt="Suasana Masjid 1">
             </div>
             <div class="carousel-item">
-                <img src="{{ asset('banner/masjid1.jpg') }}" class="d-block w-100" alt="Suasana Masjid 2">
+                <img src="{{ asset('img/masjid2.png') }}" class="d-block w-100" alt="Suasana Masjid 2">
             </div>
             <div class="carousel-item">
                 <img src="{{ asset('banner/masjid2.jpg') }}" class="d-block w-100" alt="Suasana Masjid 2">
@@ -301,26 +382,53 @@
 </section>
 <!--================ Facilities Area  =================-->
 <!--================ Jadwal Kajian  =================-->
-  @php
+
+<!--================ Jadwal Kajian =================-->
+@php
     // Definisikan label untuk setiap pekan dan urutan hari
-    $pekanLabels = [1 => 'Pekan 1', 2 => 'Pekan 2', 3 => 'Pekan 3', 4 => 'Pekan 4', 5 => 'Pekan Ekstra'];
+    $pekanLabels = [
+        1 => 'Pekan 1',
+        2 => 'Pekan 2',
+        3 => 'Pekan 3',
+        4 => 'Pekan 4',
+        5 => 'Pekan Ekstra',
+    ];
+
     $allDays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Ahad'];
 @endphp
 
 <section id="jadwal_kajian" style="background-color: #f3b61f;">
     <div class="container">
-        <div class="section_title text-center">
+         <div class="section_title text-center">
             <h2 class="title_color">Jadwal Kajian Masjid Daarussalaam</h2>
-            <p style="color: black">Berikut adalah jadwal kajian rutin bulanan. Jadwal sewaktu-waktu dapat berubah.</p>
+            <p style="color: black;">
+                Berikut adalah jadwal kajian rutin bulanan. Jadwal sewaktu-waktu dapat berubah.
+            </p>
+
+            @php
+                // Ambil bulan pertama dari data jadwal
+                $firstTanggal = $jadwalsByPekan
+                    ->flatten()
+                    ->whereNotNull('tanggal')
+                    ->sortBy('tanggal')
+                    ->first()
+                    ->tanggal ?? null;
+            @endphp
+
+            @if($firstTanggal)
+                <h1 class="text-uppercase mt-3" style="font-weight: 800; color: #000;">
+                    {{ \Carbon\Carbon::parse($firstTanggal)->translatedFormat('F Y') }}
+                </h1>
+            @endif
         </div>
 
-        {{-- Loop untuk setiap pekan yang memiliki jadwal --}}
+        {{-- Loop untuk setiap pekan --}}
         @foreach($pekanLabels as $pekanNum => $label)
             @if(isset($jadwalsByPekan[$pekanNum]) && $jadwalsByPekan[$pekanNum]->isNotEmpty())
-                
+
                 @php
                     $jadwalsThisWeek = $jadwalsByPekan[$pekanNum];
-                    
+                    // Ambil daftar hari yang digunakan dalam pekan ini
                     $daysThisWeek = $jadwalsThisWeek->pluck('hari')->unique()->filter(function($hari) {
                         return $hari !== 'Ekstra';
                     })->sort(function ($a, $b) use ($allDays) {
@@ -328,30 +436,46 @@
                     });
                 @endphp
 
-                <div class="schedule-week-wrapper">
-                    <div class="week-label">
+                <div class="schedule-week-wrapper mb-4">
+                    <div class="week-label mb-2">
                         <h4>{{ $label }}</h4>
                     </div>
+
                     <div class="table-responsive">
-                        <table class="table table-bordered schedule-table">
-                            <thead>
+                        <table class="table table-bordered schedule-table align-middle text-center">
+                            <thead class="table-light">
                                 <tr>
                                     @if($pekanNum == 5)
                                         <th>Kajian Ekstra</th>
                                     @else
                                         @foreach($daysThisWeek as $day)
-                                            <th>{{ strtoupper($day) }}</th>
+                                            @php
+                                                // Ambil tanggal pertama dari hari tersebut
+                                                $tanggal = optional(
+                                                    $jadwalsThisWeek->where('hari', $day)->first()
+                                                )->tanggal;
+                                            @endphp
+                                            <th>
+                                                <div>{{ strtoupper($day) }}</div>
+                                                @if($tanggal)
+                                                    <small class="text-primary">
+                                                        {{ \Carbon\Carbon::parse($tanggal)->format('d M Y') }}
+                                                    </small>
+                                                @endif
+                                            </th>
                                         @endforeach
                                     @endif
                                 </tr>
                             </thead>
+
                             <tbody>
                                 <tr>
                                     @if($pekanNum == 5)
+                                        {{-- Kajian Ekstra --}}
                                         <td data-label="Kajian Ekstra">
                                             @foreach($jadwalsThisWeek->groupBy('waktu') as $waktu => $kajiansInTime)
                                                 <div class="schedule-item-group @if(!$loop->first) mt-3 @endif">
-                                                    <span class="time" style="color: #6c757d; display: block;">{{ $waktu }}</span>
+                                                    <span class="time d-block text-primary fw-semibold" style="color: #28a745;">{{ $waktu }}</span>
                                                     @foreach($kajiansInTime as $kajian)
                                                         <div class="kajian-info mt-1">
                                                             <strong class="topic">{{ $kajian->tema_kajian }}</strong><br>
@@ -362,31 +486,46 @@
                                             @endforeach
                                         </td>
                                     @else
-                                        @foreach($daysThisWeek as $day)
-                                            <td data-label="{{ strtoupper($day) }}">
-                                                @php
-                                                    // Kelompokkan jadwal di hari ini berdasarkan WAKTU
-                                                    $jadwalsByWaktu = $jadwalsThisWeek->where('hari', $day)->groupBy('waktu');
-                                                @endphp
+                                        {{-- Kajian berdasarkan hari --}}
+                                @foreach($daysThisWeek as $day)
+    @php
+        $tanggal = optional(
+            $jadwalsThisWeek->where('hari', $day)->first()
+        )->tanggal;
+        $tanggalFormatted = $tanggal ? \Carbon\Carbon::parse($tanggal)->format('d M Y') : '';
+    @endphp
 
-                                                @foreach($jadwalsByWaktu as $waktu => $kajiansInTime)
-                                                    {{-- Wrapper untuk setiap grup waktu, tambahkan margin top jika bukan grup pertama --}}
-                                                    <div class="schedule-item-group @if(!$loop->first) mt-3 @endif">
-                                                        {{-- Tampilkan waktu dengan warna abu-abu --}}
-                                                        <span class="time" style="color: #6c757d; display: block; font-weight: 500;">{{ $waktu }}</span>
-                                                        
-                                                        {{-- Loop untuk setiap kajian di dalam grup waktu ini --}}
-                                                        @foreach($kajiansInTime as $kajian)
-                                                            {{-- Gabungkan tema dan pemateri dalam satu div agar tidak ada enter besar --}}
-                                                            <div class="kajian-info mt-1">
-                                                                <strong class="topic">{{ $kajian->tema_kajian }}</strong><br>
-                                                                <span class="speaker">{{ $kajian->pemateri }}</span>
-                                                            </div>
-                                                        @endforeach
-                                                    </div>
-                                                @endforeach
-                                            </td>
-                                        @endforeach
+    <td data-label="{{ strtoupper($day) }}">
+        <div class="mobile-header">
+            <div class="day fw-bold">{{ strtoupper($day) }}</div>
+            @if($tanggalFormatted)
+                <div class="date text-primary" style="font-size: 0.85rem;">
+                    {{ $tanggalFormatted }}
+                </div>
+            @endif
+        </div>
+
+        @php
+            $jadwalsByWaktu = $jadwalsThisWeek->where('hari', $day)->groupBy('waktu');
+        @endphp
+
+        @forelse($jadwalsByWaktu as $waktu => $kajiansInTime)
+            <div class="schedule-item-group @if(!$loop->first) mt-3 @endif">
+                <span class="time d-block text-success fw-semibold">{{ $waktu }}</span>
+                @foreach($kajiansInTime as $kajian)
+                    <div class="kajian-info mt-1">
+                        <strong class="topic">{{ $kajian->tema_kajian }}</strong><br>
+                        <span class="speaker">{{ $kajian->pemateri }}</span>
+                    </div>
+                @endforeach
+            </div>
+        @empty
+            <em class="text-muted">-</em>
+        @endforelse
+    </td>
+@endforeach
+
+
                                     @endif
                                 </tr>
                             </tbody>
@@ -395,9 +534,11 @@
                 </div>
             @endif
         @endforeach
-
     </div>
 </section>
+
+
+
 
 
 <!--================ End Jadwal Kajian  =================-->
@@ -429,8 +570,7 @@
         display: inline-block;
     }
     .ustadz-image img {
-        width: 180px;
-        height: 180px;
+      
         border-radius: 10px;
         object-fit: cover;
         border: 5px solid #fff;
@@ -505,11 +645,11 @@
 
     /* Tambahin hari dari data-label */
     .schedule-table td::before {
-        content: attr(data-label);
+        /* content: attr(data-label); */
         font-weight: bold;
         display: block;
         margin-bottom: 5px;
-        color: #28a745;
+        
     }
 
     .schedule-item {
@@ -531,6 +671,14 @@
         font-size: 13px;
         color: #6c757d;
     }
+    /* Tanggal tampil di bawah nama hari */
+        .schedule-table td::after {
+            content: attr(data-date);
+            display: block;
+            color: #0d6efd;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            
 }
 
 </style>

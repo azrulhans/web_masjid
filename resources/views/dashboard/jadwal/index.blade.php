@@ -50,7 +50,8 @@
                             <thead class="table-light text-center">
                                 <tr>
                                     <th>No</th>
-                                    <th>Pekan Ke-</th>
+                                    <th>Pekan</th>
+                                    <th>Tanggal</th>
                                     <th>Hari</th>
                                     <th>Waktu</th>
                                     <th>Tema Kajian</th>
@@ -63,6 +64,7 @@
                                 <tr>
                                     <td class="text-center" style="width: 5%;">{{ $loop->iteration + ($jadwals->currentPage()-1) * $jadwals->perPage() }}</td>
                                     <td class="text-center" style="width: 10%;">{{ $jadwal->pekan == 5 ? 'Ekstra' : $jadwal->pekan }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($jadwal->tanggal)->format('d M Y') }}</td>
                                     <td>{{ $jadwal->hari }}</td>
                                     <td>{{ $jadwal->waktu }}</td>
                                     <td>{{ $jadwal->tema_kajian }}</td>
@@ -90,6 +92,9 @@
                                 <h6 class="card-subtitle mb-2 text-primary">{{ $jadwal->pemateri }}</h6>
                                 
                                 <div class="mt-3">
+                                     <p class="mb-1 small text-muted">
+                                        <i class="fas fa-calendar-alt fa-fw me-2"></i>{{ \Carbon\Carbon::parse($jadwal->tanggal)->format('d F Y') }}
+                                    </p>
                                     <p class="mb-1 small text-muted">
                                         <i class="fas fa-calendar-day fa-fw me-2"></i>{{ $jadwal->hari }}, Pekan {{ $jadwal->pekan == 5 ? 'Ekstra' : $jadwal->pekan }}
                                     </p>
@@ -137,6 +142,10 @@
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
+                            <label for="tanggal" class="form-label">Jadwal</label>
+                            <input type="date" name="tanggal" id="tanggal" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
                             <label for="pekan" class="form-label">Pekan</label>
                             <select name="pekan" id="pekan" class="form-select" required>
                                 <option value="" disabled selected>Pilih Pekan</option>
@@ -156,6 +165,7 @@
                                 @endforeach
                             </select>
                         </div>
+                        
                         <div class="mb-3">
                             <label for="waktu" class="form-label">Waktu</label>
                             <input type="text" name="waktu" id="waktu" class="form-control" placeholder="Contoh: Ba'da Maghrib" required>
@@ -191,6 +201,10 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
+                           <div class="mb-3">
+                                <label for="tanggal_edit_{{ $jadwal->id }}" class="form-label">Jadwal Kajian</label>
+                                <input type="date" name="tanggal" id="tanggal_edit_{{ $jadwal->id }}" class="form-control" value="{{ $jadwal->tanggal }}" required>
+                            </div>
                             <div class="mb-3">
                                 <label for="pekan_edit_{{ $jadwal->id }}" class="form-label">Pekan</label>
                                 <select name="pekan" id="pekan_edit_{{ $jadwal->id }}" class="form-select" required>
@@ -209,6 +223,7 @@
                                     @endforeach
                                 </select>
                             </div>
+                            
                             <div class="mb-3">
                                 <label for="waktu_edit_{{ $jadwal->id }}" class="form-label">Waktu</label>
                                 <input type="text" name="waktu" id="waktu_edit_{{ $jadwal->id }}" class="form-control" value="{{ $jadwal->waktu }}" required>

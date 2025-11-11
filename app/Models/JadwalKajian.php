@@ -14,5 +14,6 @@ class JadwalKajian extends Model
         'waktu',
         'tema_kajian',
         'pemateri',
+        'tanggal',
     ];
 }

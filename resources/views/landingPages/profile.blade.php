@@ -1,4 +1,4 @@
-{{-- resources/views/frontend/profil.blade.php --}}
+
 @extends('landingPages.layouts.main')
 
 @section('content')

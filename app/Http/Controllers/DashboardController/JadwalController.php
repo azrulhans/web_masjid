@@ -17,7 +17,7 @@ class JadwalController extends Controller
         $pekanAktif = $request->query('pekan', 'all');
 
         // 2. Mulai proses query ke database.
-        $query = JadwalKajian::query();
+        $query = JadwalKajian::query()->latest();
 
         // 3. Jika pekan yang dipilih BUKAN 'all', tambahkan filter 'where'.
         if ($pekanAktif !== 'all') {
@@ -43,6 +43,7 @@ class JadwalController extends Controller
             'waktu' => 'required|string|max:255',
             'tema_kajian' => 'required|string|max:255',
             'pemateri' => 'required|string|max:255',
+            'tanggal' => 'required|date',
         ]);
 
         JadwalKajian::create($validated);
@@ -62,6 +63,7 @@ class JadwalController extends Controller
             'waktu' => 'required|string|max:255',
             'tema_kajian' => 'required|string|max:255',
             'pemateri' => 'required|string|max:255',
+            'tanggal' => 'required|date',
         ]);
 
         $jadwal = JadwalKajian::findOrFail($id);
