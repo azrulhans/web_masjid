@@ -13,7 +13,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
     <link rel="stylesheet" href="{{ asset('frontend_assets/vendors/lity/lity.min.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('frontend_assets/css/style.css') }}">
     
     <link rel="stylesheet" href="{{ asset('frontend_assets/css/responsive.css') }}">
@@ -34,23 +36,31 @@
         }
         /* header */
         /* warna hover nav-link */
-.navbar-nav .nav-link:hover {
-    color: #f3b61f !important;
-}
+        .navbar-nav .nav-link:hover {
+            color: #f3b61f !important;
+        }
 
 /* warna link aktif */
-.navbar-nav .nav-link.active {
-    color: #f3b61f !important;
-    font-weight: 600; /* opsional biar lebih tegas */
-}
+        .navbar-nav .nav-link.active {
+            color: #f3b61f !important;
+            font-weight: 600; /* opsional biar lebih tegas */
+        }
 
-/* warna untuk dropdown saat hover */
-.dropdown-menu .dropdown-item:hover,
-.dropdown-menu .dropdown-item:focus {
-    color: #f3b61f !important;
-    background-color: transparent; /* biar gak abu-abu */
-}
-
+        /* warna untuk dropdown saat hover */
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item:focus {
+            color: #f3b61f !important;
+            background-color: transparent; /* biar gak abu-abu */
+        }
+        .navbar-brand-text {
+        font-family: 'Oswald', sans-serif; /* Menggunakan font Oswald */
+        font-weight: 700; /* Bold (sesuai yang di-load) */
+        font-size: 17px; /* Sesuaikan ukurannya */
+        color: #000000; /* Warna hitam, sesuaikan */
+        text-transform: uppercase; /* Membuatnya jadi "MASJID GTA" */
+        line-height: 1; /* Mengatur jarak baris */
+        margin-left: 10px; /* Memberi jarak dari logo */
+    }
     </style>
 
     @stack('styles')
@@ -59,54 +69,65 @@
 <body>
    <header class="header_area">
     <div class="main_menu">
-        <div class="container">
-            <nav class="navbar navbar-expand-lg navbar-light" style="height: 80px">
-                <a class="navbar-brand logo_h" href="{{ url('/') }}">
-                    <img src="{{ asset('frontend_assets/image/logo_web.png') }}" style="max-width: 200px;" alt="Logo Masjid">
+        <div class="container">             
+    <nav class="navbar navbar-expand-lg navbar-light bg-light" style="height: 80px;">
+    {{-- PERUBAHAN: Teks "masjid GTA" dimasukkan ke dalam <a> --}}
+    <a class="navbar-brand logo_h" href="{{ url('/') }}" style="display: flex; align-items: center; text-decoration: none;">
+        
+        {{-- Logo Anda --}}
+        <img src="{{ asset('img/logo/logobg.png') }}" style="max-width: 70px;" alt="Logo Masjid">
+        
+        {{-- TAMBAHAN: Teks dengan font Oswald --}}
+        <span class="navbar-brand-text">
+            MASJID DAARUSSALAAM GTA
+        </span>
+
+    </a>
+    {{-- Teks "masjid GTA" yang lama dihapus dari sini --}}
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+                <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="{{ url('/') }}">Beranda</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->is('halaman-profile') ? 'active' : '' }}" href="{{ url('halaman-profile') }}">Profile</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->is('halaman-informasi-berita') ? 'active' : '' }}" href="{{ url('halaman-informasi-berita') }}">Informasi & Berita</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="kajianDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Kajian
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="{{ url('/') }}">Beranda</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('halaman-profile') ? 'active' : '' }}" href="{{ url('halaman-profile') }}">Profile</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('halaman-informasi-berita') ? 'active' : '' }}" href="{{ url('halaman-informasi-berita') }}">Informasi & Berita</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="kajianDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Kajian
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="kajianDropdown">
-                                <li><a class="dropdown-item" href="{{ url('halaman-kajian_umum') }}">Kajian Rutin</a></li>
-                                <li><a class="dropdown-item" href="{{ url('halaman-kajian_muslimat') }}">Kajian Muslimah</a></li>
-                                <li><a class="dropdown-item" href="{{ url('halaman-ngaji_sambil_ngopi') }}">Ngaji Sambil Ngopi</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="programDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Program
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="programDropdown">
-                                <li><a class="dropdown-item" href="{{ url('halaman-kegiatan_mahad') }}">Mahad</a></li>
-                                <li><a class="dropdown-item" href="{{ url('halaman-kegiatan_cbq') }}">CBQ</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            {{-- PERUBAHAN: Menambahkan kelas cta-button --}}
-                            <a class="nav-link cta-button" target="_blank" href="https://youtube.com/c/MasjidDaarussalaamGTA?sub_confirmation=1">Live Streaming</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('halaman-kontak') ? 'active' : '' }}" href="{{ url('halaman-kontak') }}">Kontak</a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
+                <ul class="dropdown-menu" aria-labelledby="kajianDropdown">
+                    <li><a class="dropdown-item" href="{{ url('halaman-kajian_umum') }}">Kajian Rutin</a></li>
+                    <li><a class="dropdown-item" href="{{ url('halaman-kajian_muslimat') }}">Kajian Muslimah</a></li>
+                    <li><a class="dropdown-item" href="{{ url('halaman-ngaji_sambil_ngopi') }}">Ngaji Sambil Ngopi</a></li>
+                </ul>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="programDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Program
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="programDropdown">
+                    <li><a class="dropdown-item" href="{{ url('halaman-kegiatan_mahad') }}">Mahad</a></li>
+                    <li><a class="dropdown-item" href="{{ url('halaman-kegiatan_cbq') }}">CBQ</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                {{-- PERUBAHAN: Menambahkan kelas cta-button --}}
+                <a class="nav-link cta-button" target="_blank" href="https://youtube.com/c/MasjidDaarussalaamGTA?sub_confirmation=1">Live Streaming</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->is('halaman-kontak') ? 'active' : '' }}" href="{{ url('halaman-kontak') }}">Kontak</a>
+            </li>
+        </ul>
+    </div>
+</nav>
         </div>
     </div>
 </header>
@@ -134,7 +155,7 @@
                     <ul class="list-unstyled contact-info">
                         <li><i class="lnr lnr-map-marker" style="color: #F3B61F;"></i> <span style="color: white;">Jl. Kelapa Dua, Kel. Tugu, Kec. Cimanggis, Kota Depok, Jawa Barat 16451</span></li>
                         <li><i class="lnr lnr-phone-handset" style="color: #F3B61F;"></i> <span style="color: white;">0812-2680-6050</span></li>
-                        <li><i class="lnr lnr-envelope" style="color: #F3B61F;"></i> <span style="color: white;">info@masjiddarussalaamgta.org</span></li>
+                        <li><i class="lnr lnr-envelope" style="color: #F3B61F;"></i> <span style="color: white;">mdaarussalaam@gmail.com</span></li>
                     </ul>
                 </div>
                 <div class="col-lg-4 col-md-12 text-center text-lg-end">
@@ -169,8 +190,8 @@
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     <script src="{{ asset('frontend_assets/vendors/lity/lity.min.js') }}"></script>
-    
-    <script>
+
+<script>
         $(document).ready(function() {
             $(window).on('scroll', function() {
                 var scroll = $(window).scrollTop();

@@ -6,13 +6,22 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>Admin Panel</title>
- <link rel="icon" type="img/logo.jpg" href="{{ asset('img/logo.jpg') }}">
+    <link rel="icon" type="img/logo.jpg" href="{{ asset('img/logo.jpg') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    
+    <!-- CSS Bootstrap (Biarkan agar halaman lain tidak berantakan) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-mVfBqE2v1DlXyYekhzXK2EIpEHe97iyCVxT1R0b3LZgRFL5Z4XZQmTDm+ztOrHnZKZp6O5ZPzSx4X7xQkRhpHQ==" crossorigin="anonymous" referrerpolicy="no-referrer" /> --}}
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Ini adalah Tailwind CSS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    <!-- Hapus link FullCalendar dari sini -->
+
+    <!-- Tambahkan "slot" untuk CSS halaman spesifik -->
+    @stack('styles')
 </head>
     <style>
         .sidebar {
@@ -100,7 +109,14 @@
     </div>
   </div>
 
-  <script src="//unpkg.com/alpinejs" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="//unpkg.com/alpinejs" defer></script>
+        
+        <!-- HAPUS SCRIPT BOOTSTRAP INI - INI PENYEBAB ERROR -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Hapus juga script FullCalendar dari sini -->
+        
+        <!-- Tambahkan "slot" untuk SCRIPT halaman spesifik -->
+        @stack('scripts')
 </body>
 </html>

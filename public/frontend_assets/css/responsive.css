@@ -81,7 +81,7 @@
 	}
 	.navbar-collapse {
 		max-height: 288px;
-		overflow-y: scroll;
+		overflow-y: none;
 	}
 	.hotel_booking_table {
 		padding: 28px 15px 15px;

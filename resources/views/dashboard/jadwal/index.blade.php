@@ -1,7 +1,54 @@
 <x-app-layout>
     {{-- Memuat pustaka untuk notifikasi pop-up --}}
     @include('sweetalert::alert')
-
+    
+<style>
+        /* Menggunakan font Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Kustomisasi FullCalendar agar mirip gambar */
+        :root {
+            --fc-border-color: #e2e8f0; /* gray-200 */
+            --fc-today-bg-color: #fefce8; /* yellow-50 */
+            --fc-button-bg-color: #ffffff; /* white */
+            --fc-button-border-color: #e2e8f0; /* gray-200 */
+            --fc-button-hover-bg-color: #f8fafc; /* gray-50 */
+            --fc-button-active-bg-color: #f1f5f9; /* gray-100 */
+            --fc-button-text-color: #374151; /* gray-700 */
+        }
+        .fc .fc-button-primary {
+            background-color: var(--fc-button-bg-color);
+            border-color: var(--fc-button-border-color);
+            color: var(--fc-button-text-color);
+        }
+        .fc .fc-button-primary:hover {
+            background-color: var(--fc-button-hover-bg-color);
+        }
+        .fc .fc-button-primary:active,
+        .fc .fc-button-primary:focus {
+            background-color: var(--fc-button-active-bg-color);
+            box-shadow: none;
+        }
+        .fc .fc-button-primary:disabled {
+            background-color: var(--fc-button-bg-color);
+            opacity: 0.7;
+        }
+        .fc .fc-daygrid-day.fc-day-today {
+            background-color: var(--fc-today-bg-color);
+        }
+        .fc-event {
+            background-color: #ecfdf5 !important; /* green-50 */
+            border-color: #10b981 !important; /* green-500 */
+            color: #065f46 !important; /* green-800 */
+            border-radius: 4px;
+            padding: 2px 4px;
+            font-size: 0.8rem;
+        }
+        .fc-event-title {
+            font-weight: 500;
+        }
+    </style>
     {{-- Header Halaman Dashboard --}}
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController\BeritaController;
 use App\Http\Controllers\DashboardController\JadwalController;
+use App\Http\Controllers\DashboardController\KalenderController;
 use App\Http\Controllers\DashboardController\PengajarController;
 use App\Http\Controllers\DashboardController\UstadzController;
 use App\Http\Controllers\LandingPagesController;
@@ -55,6 +56,12 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/jadwal-kajian/{id}', [JadwalController::class, 'update'])->name('jadwal_kajian.update');
     Route::delete('/admin/jadwal-kajian/{id}', [JadwalController::class, 'destroy'])->name('jadwal_kajian.destroy');
     
+    #kalender_kajian
+    Route::get('/admin/kalender',[KalenderController::class,'index'])->name('kalender');
+    Route::post('/admin/kalender/store',[KalenderController::class,'store'])->name('kalender.store');
+    Route::put('/admin/kalender/update/{id}', [KalenderController::class, 'update'])->name('kalender.update');
+    Route::delete('/admin/kalender/delete/{id}', [KalenderController::class, 'destroy'])->name('kalender.destroy');
+
     #data_berita
     Route::get('/admin/data_berita', [BeritaController::class, 'index'])->name('data_berita');
     Route::get('/admin/data_berita/create', [BeritaController::class, 'create'])->name('data_berita.create');

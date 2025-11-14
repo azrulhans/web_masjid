@@ -60,6 +60,59 @@
         transform: scale(1.08); /* Efek zoom saat hover */
         box-shadow: 0 15px 40px rgba(0,0,0,0.2);
     }
+     .ustadz-card {
+        text-align: center;
+        padding: 20px;
+        margin: 10px;
+    }
+    .ustadz-image {
+        margin-bottom: 25px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 350px; /* tinggi tetap untuk area gambar */
+        overflow: hidden;
+    }
+    .ustadz-image img {
+      
+       width: 100%;
+        height: 350px; /* pastikan semua gambar sama tinggi */
+        object-fit: cover; /* agar gambar tidak gepeng */
+        border-radius: 10px;
+        border: 5px solid #fff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    .ustadz-card:hover .ustadz-image img {
+        transform: scale(1.05);
+    }
+    .ustadz-info h5 {
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 8px;
+    }
+    .ustadz-info p {
+        color: #f3b61f; /* Warna kuning khas */
+        font-weight: 500;
+        font-style: italic;
+    }
+    /* Customisasi Tombol Navigasi Owl Carousel */
+    .testimonial_slider.owl-carousel .owl-dots {
+        text-align: center;
+        margin-top: 30px;
+    }
+    .testimonial_slider.owl-carousel .owl-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        margin: 0 5px;
+        transition: background 0.3s ease;
+    }
+    .testimonial_slider.owl-carousel .owl-dot.active {
+        background: #f3b61f;
+    }
 </style>
 <section class="banner_area">
     <div class="booking_table d_flex align-items-center">
@@ -151,57 +204,78 @@
             <h2 class="title_color">Para Pengajar</h2>
             <p>Dibimbing oleh para asatidz yang kompeten dan berdedikasi di bidangnya.</p>
         </div>
-
-        {{-- Mengganti Carousel dengan Grid System --}}
-        <div class="row justify-content-center g-4">
-
-            <div class="col-lg-3 col-md-6">
-                <div class="profile-card">
-                    <div class="profile-icon mb-3">
-                        <i class="fas fa-user-tie"></i>
+        
+        {{-- 
+            Menggunakan struktur carousel. 
+            Pastikan Anda sudah memuat JavaScript Owl Carousel di halaman ini.
+        --}}
+        <div class="testimonial_slider owl-carousel">
+            
+            <!-- Item 1: Ustadz M. Masyhadi -->
+            <div class="item">
+                <div class="ustadz-card">
+                    <div class="ustadz-image">
+                        <img 
+                            src="{{ asset('img/mahad/hadi.jpg') }}" 
+                            alt="Ustadz M. Masyhadi Al hafizh"
+                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/343a40/f3b61f?text=MM'">
                     </div>
-                    <div class="profile-info">
-                        <h5 class="fw-bold mb-1">Ustadz M. Masyhadi Al hafizh</h5>
-                        <p class="text-muted">Mudir Ma'had</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-3 col-md-6">
-                <div class="profile-card">
-                    <div class="profile-icon mb-3">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                    </div>
-                    <div class="profile-info">
-                        <h5 class="fw-bold mb-1">Ustadz Muhammad Arif Sulle, Lc</h5>
-                        <p class="text-muted">Pengajar Fiqh & Bahasa Arab</p>
+                    <div class="ustadz-info">
+                        <h5>Ustadz M. Masyhadi Al hafizh</h5>
+                        <p>Mudir Ma'had</p>
                     </div>
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-6">
-                <div class="profile-card">
-                    <div class="profile-icon mb-3">
-                        <i class="fas fa-book-reader"></i>
+            <!-- Item 2: Ustadz Muhammad Arif Sulle -->
+            <div class="item">
+                <div class="ustadz-card">
+                    <div class="ustadz-image">
+                        <img 
+                            src="{{ asset('img/mahad/arif.jpg') }}" 
+                            alt="Ustadz Muhammad Arif Sulle, Lc"
+                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/343a40/f3b61f?text=MA'">
                     </div>
-                    <div class="profile-info">
-                        <h5 class="fw-bold mb-1">Ustadz Adam Nursyahid Al hafizh</h5>
-                        <p class="text-muted">Penanggung Jawab Muraja'ah</p>
+                    <div class="ustadz-info">
+                        <h5>Ustadz Muhammad Arif Sulle, Lc</h5>
+                        <p>Pengajar Fiqh & Bahasa Arab</p>
                     </div>
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-6">
-                <div class="profile-card">
-                    <div class="profile-icon mb-3">
-                        <i class="fas fa-mosque"></i>
+            <!-- Item 3: Ustadz Adam Nursyahid -->
+            <div class="item">
+                <div class="ustadz-card">
+                    <div class="ustadz-image">
+                        <img 
+                            src="{{ asset('img/mahad/adam.jpg') }}" 
+                            alt="Ustadz Adam Nursyahid Al hafizh"
+                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/343a40/f3b61f?text=AN'">
                     </div>
-                    <div class="profile-info">
-                        <h5 class="fw-bold mb-1">Ustadz Maulana Rohim Al hafiz</h5>
-                        <p class="text-muted">Musyrif Asrama</p>
+                    <div class="ustadz-info">
+                        <h5>Ustadz Adam Nursyahid Al hafizh</h5>
+                        <p>Penanggung Jawab Muraja'ah</p>
                     </div>
                 </div>
             </div>
+
+            <!-- Item 4: Ustadz Maulana Rohim -->
+            <div class="item">
+                <div class="ustadz-card">
+                    <div class="ustadz-image">
+                        <img 
+                            src="{{ asset('img/mahad/rohim2.jpg') }}" 
+                            alt="Ustadz Maulana Rohim Al hafiz"
+                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/343a40/f3b61f?text=MR'">
+                    </div>
+                    <div class="ustadz-info">
+                        <h5>Ustadz Maulana Rohim Al hafiz</h5>
+                        <p>Musyrif Asrama</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anda bisa tambahkan item ustadz lainnya di sini -->
 
         </div>
     </div>
@@ -329,7 +403,7 @@
         font-weight: 700;
         margin-bottom: 10px;
     }
-    .ustadz-card {
+    /* .ustadz-card {
         text-align: center;
         padding: 30px 20px;
         margin: 10px;
@@ -337,7 +411,7 @@
         border-radius: 10px;
         border: 1px solid #eee;
         box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    }
+    } */
     .ustadz-info h5 {
         font-weight: 700;
         color: #222;
@@ -404,3 +478,31 @@
 }
 </style>
 
+@push('scripts')
+<script>
+    // Inisialisasi Owl Carousel
+    $(document).ready(function(){
+        $('.testimonial_slider').owlCarousel({
+            loop: true,
+            margin: 30,
+            items: 3, // Menampilkan 3 item sekaligus di layar besar
+            nav: false,
+            dots: true,
+            autoplay: true,
+            autoplayTimeout: 5000,
+            autoplayHoverPause: true,
+            responsive: {
+                0: {
+                    items: 1 // 1 item di layar mobile
+                },
+                768: {
+                    items: 2 // 2 item di layar tablet
+                },
+                992: {
+                    items: 3 // 3 item di layar desktop
+                }
+            }
+        });
+    });
+</script>
+@endpush

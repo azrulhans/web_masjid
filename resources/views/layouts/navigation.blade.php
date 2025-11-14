@@ -30,6 +30,10 @@
                 <i class="fas fa-calendar-alt"></i>
                 <span>Jadwal Kajian</span>
             </a>
+            <a href="{{route('kalender')}}" class="sidebar-link {{ request()->routeIs('kalender') ? 'active' : '' }}">
+                <i class="fas fa-calendar-alt"></i>
+                <span>kalender Kajian</span>
+            </a>
             <a href="{{route('data_berita')}}" class="sidebar-link {{ request()->routeIs('data_berita') ? 'active' : '' }}">
                 <i class="fas fa-newspaper"></i>
                 <span>Informasi & Berita</span>
